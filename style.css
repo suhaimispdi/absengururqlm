@@ -1,0 +1,122 @@
+:root {
+    --primary-color: #2e7d32; /* Hijau Islami */
+    --secondary-color: #4caf50;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+   background-color: #f4f7f6;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border-top: 5px solid var(--primary-color);
+}
+
+/* Merapatkan jarak bawah kontainer logo */
+.logo-container {
+    text-align: center;
+    margin-bottom: 5px; /* Kurangi nilai ini agar lebih rapat */
+}
+
+/* Mengatur logo agar tidak ada jarak ekstra */
+.logo-container {
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto; /* Menghilangkan margin bawah bawaan gambar */
+}
+
+/* Merapatkan jarak atas teks "Login Guru" */
+h2#form-title {
+    margin-top: 0; /* Menghilangkan jarak bawaan h2 bagian atas */
+    margin-bottom: 5px;
+    color: #2e7d32;
+}
+
+/* Merapatkan subtitle di bawahnya */
+#form-subtitle {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+h2 { color: var(--primary-color); margin-bottom: 5px; font-weight: 600; }
+p { color: #666; font-size: 14px; margin-bottom: 25px; }
+
+/* Styling Input */
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+input:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 8px rgba(46, 125, 50, 0.2); }
+
+/* Tombol-tombol */
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    width: 100%;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover { background: #1b5e20; transform: translateY(-2px); }
+
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Checkbox Label */
+label { font-size: 14px; color: var(--text-color); cursor: pointer; }
+
+/* Tabel Rekap agar cakep di HP */
+#tabel-rekap {
+    font-size: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: none;
+}
+
+#tabel-rekap th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px;
+}
+
+#tabel-rekap td { padding: 8px; border-bottom: 1px solid #eee; }
+
+select {
+    appearance: none; /* Menghilangkan panah default browser agar lebih clean */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+    cursor: pointer;
+}

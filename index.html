@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Rumah Quran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="auth-card">
+             <div class="logo-container">
+        <img src="logo rqlm.png" alt="Logo Rumah Quran" style="width: 120px; height: auto; margin: 0 auto;">
+        </div>
+            <h2 id="form-title">Login Guru</h2>
+            <p id="form-subtitle">Silahkan masuk untuk absen</p>
+
+            <form id="login-form">
+                <input type="text" id="login-nama" placeholder="Nama Lengkap" required>
+                <input type="password" id="login-pass" placeholder="Password" required>
+            <div style="text-align: left; display: flex; align-items: center; gap: 8px; margin-top: -5px; margin-bottom: 15px;">
+                <input type="checkbox" id="show-login-pass" onchange="togglePassword('login-pass')" style="width: 15px; height: 15px;"> 
+                  <label for="show-login-pass" style="font-size: 12px; color: #666;">Lihat Password</label>
+            </div>
+                <button type="submit" class="btn-primary">Masuk</button>
+                <p class="toggle-text">
+                    Belum punya akun? <a href="#" onclick="showRegister()">Daftar Disini</a> 
+                    <br>
+                    <span style="font-size: 11px; color: #666;">Bermasalah dengan akun?</span> 
+                    <a href="#" onclick="lupaPassword()" style="font-size: 11px; color: #2e7d32; text-decoration: none; font-weight: bold;">Lupa Password?</a>
+                </p>
+            </form>
+
+            <form id="register-form" style="display: none;">
+    <input type="text" id="reg-nama" placeholder="Nama Lengkap" required>
+    <select id="reg-program" required>
+        <option value="">Pilih Program Ajar</option>
+        <option value="Tahfidz">Tahfidz</option>
+        <option value="Bahasa Arab">Bahasa Arab</option>
+        <option value="Diniyah">Diniyah</option>
+    </select>
+    
+    <input type="password" id="reg-pass" placeholder="Password Baru" required>
+    <input type="password" id="reg-confirm-pass" placeholder="Konfirmasi Password" required>
+    
+    <div style="text-align: left; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="show-reg-pass" onchange="togglePassword('reg-pass', 'reg-confirm-pass')" style="width: 15px; height: 15px; cursor: pointer;"> 
+        <label for="show-reg-pass" style="font-size: 12px; color: #666; cursor: pointer;">Lihat Password</label>
+    </div>
+    
+    <button type="submit" class="btn-success">Daftar Sekarang</button>
+    <p class="toggle-text">Sudah punya akun? <a href="#" onclick="showLogin()">Login Disini</a></p>
+    </form>
+        </div>
+    </div>
+
+   
+
+<div id="absensi-page" style="display: none;">
+    <div class="auth-card">
+        <h2>Presensi Guru</h2>
+        <p id="status-lokasi" style="font-weight: bold; color: orange;">Sedang mengecek lokasi...</p>
+        
+        <form id="absensi-form">
+            <div style="text-align: left; margin-bottom: 10px;">
+                <label>Nama Guru:</label>
+                <input type="text" id="nama-absen" readonly style="background: #eee;">
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 10px;">
+                <label for="keterangan" style="display: block; text-align: left; font-size: 14px; margin-bottom: 5px;">Keterangan:</label>
+<select id="keterangan" required style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; margin-bottom: 15px;">
+    <option value="Hadir">Hadir</option>
+    <option value="Izin">Izin</option>
+    <option value="Sakit">Sakit</option>
+</select>
+            </div>
+
+           <div style="text-align: left; margin: 15px 0; display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="cek-pengganti" onchange="toggleProgram()" style="width: 18px; height: 18px; cursor: pointer; margin: 0;"> 
+                <label for="cek-pengganti" style="cursor: pointer; font-size: 14px; color: #444; font-weight: 500;">Saya menggantikan guru lain</label>
+            </div>
+
+            <div id="form-program-tambahan" style="display: none; text-align: left; margin-bottom: 10px;">
+                <label>Program yang Diajar:</label>
+                <select id="program-pengganti" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                    <option value="">-- Pilih Program --</option>
+                    <option value="Tahfidz">Tahfidz</option>
+                    <option value="Bahasa Arab">Bahasa Arab</option>
+                    <option value="Diniyah">Diniyah</option>
+                </select>
+            </div>
+            <button type="submit" id="btn-absen" class="btn-primary" disabled>Kirim Absen</button>
+        </form>
+
+        
+        <button onclick="logout()" style="margin-top: 10px; background-color: #ff4d4d; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; width: 100%;">Keluar / Logout</button>
+    </div>
+    
+<p id="status-lokasi"><i class="fas fa-map-marker-alt"></i> Sedang mengecek lokasi...</p>
+<p style="font-size: 11px; color: #666; font-style: italic; margin-top: 0; margin-bottom: 20px;">
+    *Sistem hanya mengizinkan absensi jika Anda berada di area Rumah Quran.
+</p>
+<button type="button" onclick="logout()" style="background: #e74c3c; margin-top: 10px;">Keluar / Ganti Akun</button>
+</div> 
+
+ <script src="script.js"></script>
+
+</body>
+</html>
